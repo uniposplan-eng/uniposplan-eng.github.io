@@ -32,7 +32,7 @@ const textes = {
   fr: {
     dossier: '',
     titrePage: 'UniPos Plan : schéma unifilaire et plan de position RGIE, gratuit',
-    description: 'Logiciel gratuit pour dessiner le schéma unifilaire et le plan de position d’une installation électrique domestique selon le RGIE belge. Windows, Android, Linux. Français, néerlandais, allemand.',
+    description: 'Logiciel gratuit : schéma unifilaire et plan de position d’une installation électrique domestique selon le RGIE belge. Windows, Android, Linux et navigateur.',
     menu: ['Fonctions', 'Télécharger', 'Signaler un problème'],
     surtitre: 'Logiciel libre et gratuit · RGIE belge',
     titre: 'Le schéma unifilaire et le plan de position, sans effort.',
@@ -73,7 +73,7 @@ const textes = {
   nl: {
     dossier: 'nl/',
     titrePage: 'UniPos Plan: eendraadschema en situatieschema volgens het AREI, gratis',
-    description: 'Gratis software om het eendraadschema en het situatieschema van een huishoudelijke elektrische installatie te tekenen volgens het Belgische AREI. Windows, Android, Linux. Nederlands, Frans, Duits.',
+    description: 'Gratis software: eendraadschema en situatieschema van een huishoudelijke elektrische installatie volgens het Belgische AREI. Windows, Android, Linux en browser.',
     menu: ['Functies', 'Downloaden', 'Probleem melden'],
     surtitre: 'Vrije en gratis software · Belgisch AREI',
     titre: 'Het eendraadschema en het situatieschema, zonder moeite.',
@@ -114,7 +114,7 @@ const textes = {
   de: {
     dossier: 'de/',
     titrePage: 'UniPos Plan: Einlinienschema und Lageplan nach AREI/RGIE, kostenlos',
-    description: 'Kostenlose Software zum Zeichnen des Einlinienschemas und des Lageplans einer Hauselektroinstallation nach der belgischen AREI/RGIE. Windows, Android, Linux. Deutsch, Französisch, Niederländisch.',
+    description: 'Kostenlose Software: Einlinienschema und Lageplan einer Hauselektroinstallation nach der belgischen AREI/RGIE. Windows, Android, Linux und Browser.',
     menu: ['Funktionen', 'Herunterladen', 'Problem melden'],
     surtitre: 'Freie und kostenlose Software · Belgische AREI/RGIE',
     titre: 'Einlinienschema und Lageplan, ganz ohne Mühe.',
