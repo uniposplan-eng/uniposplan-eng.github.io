@@ -2,6 +2,7 @@
 // en taille PC, iPhone et iPad. Le site est servi comme sur GitHub Pages (racine = ce dossier).
 //   node essai.mjs              (tout)
 //   node essai.mjs webkit       (un seul moteur)
+//   SITE=https://uniposplan-eng.github.io node essai.mjs   (le site en ligne, après publication)
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,7 +18,9 @@ const TYPES = {
   '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webmanifest': 'application/manifest+json',
   '.txt': 'text/plain; charset=utf-8', '.ttf': 'font/ttf', '.wasm': 'application/wasm',
 };
-const serveur = http
+// Site en ligne (SITE=…) : pas de serveur local.
+const EN_LIGNE = process.env.SITE?.replace(/\/$/, '');
+const serveur = EN_LIGNE ? null : http
   .createServer((q, r) => {
     let p = decodeURIComponent(q.url.split('?')[0]);
     if (p.endsWith('/')) p += 'index.html';
@@ -30,7 +33,7 @@ const serveur = http
     fs.createReadStream(f).pipe(r);
   })
   .listen(8770);
-const BASE = 'http://localhost:8770';
+const BASE = EN_LIGNE ?? 'http://localhost:8770';
 
 const moteurs = { chromium, webkit };
 const choisis = process.argv[2] ? [process.argv[2]] : ['chromium', 'webkit'];
@@ -157,14 +160,18 @@ for (const nomMoteur of choisis) {
         await page.reload({ waitUntil: 'load' });
         await page.waitForTimeout(1500);
         // Vraie coupure : le serveur s'arrête (la simulation « hors ligne » de WebKit casse le service worker).
-        await new Promise((ok) => { serveur.close(ok); serveur.closeAllConnections(); });
+        // En ligne : coupure simulée (Chrome seulement, elle casse WebKit).
+        if (!serveur && nomMoteur === 'webkit') return 'non essayé en ligne dans WebKit (coupure simulée impossible)';
+        if (serveur) await new Promise((ok) => { serveur.close(ok); serveur.closeAllConnections(); });
+        else await ctx.setOffline(true);
         try {
           await page.reload({ waitUntil: 'load' });
           await page.getByRole('button', { name: 'Document', exact: true }).first().waitFor({ timeout: 20000 });
           await page.getByRole('button', { name: 'Imprimer', exact: true }).first().click();
           await page.waitForTimeout(800);
         } finally {
-          await new Promise((ok) => serveur.listen(8770, ok));
+          if (serveur) await new Promise((ok) => serveur.listen(8770, ok));
+          else await ctx.setOffline(false);
         }
         return 'rechargée sans serveur, onglets et impression ouverts';
       });
@@ -214,7 +221,7 @@ for (const nomMoteur of choisis) {
   }
   await nav.close();
 }
-serveur.close();
+serveur?.close();
 const faux = resultats.filter((r) => !r.bon).length;
 console.log(`\n${resultats.length - faux} bons sur ${resultats.length}`);
 fs.writeFileSync(path.join(brouillon, 'resultat.json'), JSON.stringify(resultats, null, 2));
