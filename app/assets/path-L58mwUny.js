@@ -1,0 +1,1 @@
+import{n as e}from"./path-IDn2TMEB.js";export{e as basename};
