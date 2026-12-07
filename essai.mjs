@@ -187,6 +187,19 @@ for (const nomMoteur of choisis) {
     return 'message affiché';
   });
 
+  // Navigateur en anglais : la version web ouverte depuis la page NL ou DE démarre dans cette langue.
+  for (const [l, mot] of [['nl', 'Eendraadschema'], ['de', 'Einlinienschema']]) {
+    await etape(`${nomMoteur} : depuis la page ${l}, navigateur en anglais`, async () => {
+      const ctx = await nav.newContext({ viewport: { width: 1280, height: 800 }, locale: 'en-US', serviceWorkers: 'block' });
+      const page = await ctx.newPage();
+      await page.goto(`${BASE}/${l}/`, { waitUntil: 'load' });
+      await page.locator('.systeme a[href$="app/"]').first().click();
+      await page.getByRole('button', { name: mot, exact: true }).first().waitFor({ timeout: 30000 });
+      await ctx.close();
+      return `onglet « ${mot} »`;
+    });
+  }
+
   // 8. Langues de la version web.
   for (const [l, mot] of [['nl', 'Eendraadschema'], ['de', 'Einlinienschema']]) {
     await etape(`${nomMoteur} : version web en ${l}`, async () => {

@@ -270,6 +270,15 @@ function page(l) {
       <span><a href="${DEPOT}">${x.pied[1]}</a> · <a href="${DEPOT}/blob/main/CONDITIONS.md">${x.pied[2]}</a></span>
     </div>
   </footer>
+  <script>
+    // Version web ouverte depuis cette page : elle démarre dans la langue de la page, sauf si une
+    // langue a déjà été choisie dans le programme (même mémoire du navigateur, clé du programme).
+    document.querySelectorAll('a[href$="app/"]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        try { if (!localStorage.getItem('unipos-plan.langue')) localStorage.setItem('unipos-plan.langue', '${l}'); } catch (e) {}
+      });
+    });
+  </script>
 </body>
 </html>
 `;
