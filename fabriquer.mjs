@@ -10,6 +10,12 @@ const ici = path.dirname(fileURLToPath(import.meta.url));
 const version = JSON.parse(fs.readFileSync(path.join(ici, '..', 'logiciel', 'package.json'), 'utf8')).version;
 const ADRESSE = 'https://uniposplan-eng.github.io/';
 const DEPOT = 'https://github.com/uniposplan-eng/unipos-plan';
+// Analyses VirusTotal des fichiers de la version (à refaire à chaque version : empreintes sha256).
+const ANALYSES = {
+  windows: "541a34c052c907df889aed9c2f73b174d99ffa936b195b68316f44630c6585a9",
+  android: "e14741be2fa9ebfd71a2f67348a1385d0d321860ad3b49653e8e9d554bca1e17",
+};
+const analyse = (q, texte) => ANALYSES[q] ? `<small><a href="https://www.virustotal.com/gui/file/${ANALYSES[q]}">${texte}</a></small>` : "";
 const fichier = (nom) => `${DEPOT}/releases/download/v${version}/${nom}`;
 
 const ico = {
@@ -57,6 +63,7 @@ const textes = {
     web: ['iPhone, iPad, Mac', 'Directement dans le navigateur, sans rien installer. Pas encore vérifié sur les appareils Apple : enregistrez vos dossiers en fichiers.', 'Ouvrir la version web', 'Version d’essai'],
     note: 'Sur Windows, un message « Windows a protégé votre ordinateur » peut apparaître : le programme n’est pas signé par un certificat payant. Cliquez sur « Informations complémentaires », puis sur « Exécuter quand même ». Sur Android, autorisez l’installation depuis cette source quand le téléphone le demande.',
     tousFichiers: 'Toutes les versions et le code source',
+    vt: 'Analyse antivirus (VirusTotal)',
     retourTitre: 'Un problème, une idée ?',
     retourTexte: 'UniPos Plan est tout neuf. Un dessin faux, un symbole qui manque, une traduction maladroite : dites-le, chaque retour sert à l’améliorer. En français, en néerlandais ou en allemand.',
     retourBouton: 'Écrire un message',
@@ -97,6 +104,7 @@ const textes = {
     web: ['iPhone, iPad, Mac', 'Rechtstreeks in de browser, zonder iets te installeren. Nog niet getest op Apple-toestellen: sla uw dossiers op als bestand.', 'Webversie openen', 'Testversie'],
     note: 'Op Windows kan de melding “Windows heeft uw pc beschermd” verschijnen: het programma is niet ondertekend met een betalend certificaat. Klik op “Meer informatie” en daarna op “Toch uitvoeren”. Sta op Android de installatie vanaf deze bron toe wanneer de telefoon erom vraagt.',
     tousFichiers: 'Alle versies en de broncode',
+    vt: 'Antivirusscan (VirusTotal)',
     retourTitre: 'Een probleem, een idee?',
     retourTexte: 'UniPos Plan is gloednieuw. Een fout in een tekening, een ontbrekend symbool, een onhandige vertaling: laat het weten, elke reactie helpt het te verbeteren. In het Nederlands, Frans of Duits.',
     retourBouton: 'Een bericht schrijven',
@@ -137,6 +145,7 @@ const textes = {
     web: ['iPhone, iPad, Mac', 'Direkt im Browser, ohne Installation. Noch nicht auf Apple-Geräten geprüft: Speichern Sie Ihre Akten als Datei.', 'Webversion öffnen', 'Testversion'],
     note: 'Unter Windows kann die Meldung „Der Computer wurde durch Windows geschützt“ erscheinen: Das Programm ist nicht mit einem kostenpflichtigen Zertifikat signiert. Klicken Sie auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“. Erlauben Sie unter Android die Installation aus dieser Quelle, wenn das Telefon danach fragt.',
     tousFichiers: 'Alle Versionen und der Quellcode',
+    vt: 'Virenprüfung (VirusTotal)',
     retourTitre: 'Ein Problem, eine Idee?',
     retourTexte: 'UniPos Plan ist ganz neu. Ein Fehler in einer Zeichnung, ein fehlendes Symbol, eine ungeschickte Übersetzung: Sagen Sie es uns, jede Rückmeldung hilft. Auf Deutsch, Französisch oder Niederländisch.',
     retourBouton: 'Eine Nachricht schreiben',
@@ -235,8 +244,8 @@ function page(l) {
           <p>${x.telChapeau}</p>
         </div>
         <div class="systemes">
-          <div class="systeme"><h3>${x.windows[0]}</h3><p>${x.windows[1]}</p><a class="bouton plein" href="${fichier(`UniPos-Plan-${version}-setup.exe`)}">${x.windows[2]}</a></div>
-          <div class="systeme"><h3>${x.android[0]}</h3><p>${x.android[1]}</p><a class="bouton plein" href="${fichier(`UniPos-Plan-${version}.apk`)}">${x.android[2]}</a></div>
+          <div class="systeme"><h3>${x.windows[0]}</h3><p>${x.windows[1]}</p><a class="bouton plein" href="${fichier(`UniPos-Plan-${version}-setup.exe`)}">${x.windows[2]}</a>${analyse('windows', x.vt)}</div>
+          <div class="systeme"><h3>${x.android[0]}</h3><p>${x.android[1]}</p><a class="bouton plein" href="${fichier(`UniPos-Plan-${version}.apk`)}">${x.android[2]}</a>${analyse('android', x.vt)}</div>
           <div class="systeme"><h3>${x.linux[0]}</h3><p>${x.linux[1]}</p><a class="bouton plein" href="${fichier(`UniPos-Plan-${version}_amd64.deb`)}">${x.linux[2]}</a><a class="bouton vide second" href="${fichier(`UniPos-Plan-${version}_amd64.AppImage`)}">${x.linux[3]}</a></div>
           <div class="systeme"><h3>${x.web[0]} <span class="etiquette">${x.web[3]}</span></h3><p>${x.web[1]}</p><a class="bouton vide" href="${r}app/">${x.web[2]}</a></div>
         </div>
