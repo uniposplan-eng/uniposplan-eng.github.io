@@ -128,7 +128,8 @@ async function publier() {
     const p = await api("POST", `/repos/${COMPTE}/${DEPOT}/pages`, {
       source: { branch: "main", path: "/" },
     });
-    if (p.statut !== 201)
+    if (p.statut !== 201 && p.statut !== 409)
+      // 409 : déjà actif
       arreter(
         `activation de Pages refusée (${p.statut}) ${JSON.stringify(p.json)}`,
       );
