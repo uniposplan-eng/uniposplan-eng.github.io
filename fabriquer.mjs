@@ -60,7 +60,7 @@ const textes = {
     windows: ['Windows', 'Windows 10 et 11. Les nouvelles versions s’installent ensuite toutes seules.', 'Télécharger (.exe)'],
     android: ['Android', 'Tablette et téléphone, Android 8 ou plus récent. Le programme prévient quand une nouvelle version sort.', 'Télécharger (.apk)'],
     linux: ['Linux', 'Debian, Ubuntu, Linux Mint, Zorin OS… (.deb), ou toute autre distribution (.AppImage).', 'Télécharger (.deb)', 'AppImage'],
-    web: ['iPhone, iPad, Mac', 'Directement dans le navigateur, sans rien installer. Sur iPhone, tenez-le à l’horizontale. Pas encore vérifié sur les appareils Apple : enregistrez vos dossiers en fichiers.', 'Ouvrir la version web', 'Version d’essai'],
+    web: ['iPhone, iPad, Mac', 'Directement dans le navigateur, sans rien installer. Sur iPhone, tenez-le à l’horizontale. Avec Safari, la version web est en bêta : essayée sur le moteur de Safari, pas encore sur des appareils Apple. Enregistrez vos dossiers en fichiers.', 'Ouvrir la version web', 'Bêta sur Safari'],
     note: 'Sur Windows, un message « Windows a protégé votre ordinateur » peut apparaître : le programme n’est pas signé par un certificat payant. Cliquez sur « Informations complémentaires », puis sur « Exécuter quand même ». Sur Android, autorisez l’installation depuis cette source quand le téléphone le demande.',
     tousFichiers: 'Toutes les versions et le code source',
     vt: 'Analyse antivirus (VirusTotal)',
@@ -101,7 +101,7 @@ const textes = {
     windows: ['Windows', 'Windows 10 en 11. Nieuwe versies installeren zich daarna vanzelf.', 'Downloaden (.exe)'],
     android: ['Android', 'Tablet en telefoon, Android 8 of recenter. Het programma meldt wanneer er een nieuwe versie is.', 'Downloaden (.apk)'],
     linux: ['Linux', 'Debian, Ubuntu, Linux Mint, Zorin OS… (.deb), of elke andere distributie (.AppImage).', 'Downloaden (.deb)', 'AppImage'],
-    web: ['iPhone, iPad, Mac', 'Rechtstreeks in de browser, zonder iets te installeren. Houd een iPhone horizontaal. Nog niet getest op Apple-toestellen: sla uw dossiers op als bestand.', 'Webversie openen', 'Testversie'],
+    web: ['iPhone, iPad, Mac', 'Rechtstreeks in de browser, zonder iets te installeren. Houd een iPhone horizontaal. In Safari is de webversie in bèta: getest op de motor van Safari, nog niet op Apple-toestellen. Sla uw dossiers op als bestand.', 'Webversie openen', 'Bèta in Safari'],
     note: 'Op Windows kan de melding “Windows heeft uw pc beschermd” verschijnen: het programma is niet ondertekend met een betalend certificaat. Klik op “Meer informatie” en daarna op “Toch uitvoeren”. Sta op Android de installatie vanaf deze bron toe wanneer de telefoon erom vraagt.',
     tousFichiers: 'Alle versies en de broncode',
     vt: 'Antivirusscan (VirusTotal)',
@@ -142,7 +142,7 @@ const textes = {
     windows: ['Windows', 'Windows 10 und 11. Neue Versionen installieren sich danach von selbst.', 'Herunterladen (.exe)'],
     android: ['Android', 'Tablet und Telefon, Android 8 oder neuer. Das Programm meldet, wenn eine neue Version erscheint.', 'Herunterladen (.apk)'],
     linux: ['Linux', 'Debian, Ubuntu, Linux Mint, Zorin OS… (.deb) oder jede andere Distribution (.AppImage).', 'Herunterladen (.deb)', 'AppImage'],
-    web: ['iPhone, iPad, Mac', 'Direkt im Browser, ohne Installation. Halten Sie ein iPhone quer. Noch nicht auf Apple-Geräten geprüft: Speichern Sie Ihre Akten als Datei.', 'Webversion öffnen', 'Testversion'],
+    web: ['iPhone, iPad, Mac', 'Direkt im Browser, ohne Installation. Halten Sie ein iPhone quer. In Safari ist die Webversion eine Beta: mit der Safari-Engine getestet, noch nicht auf Apple-Geräten. Speichern Sie Ihre Akten als Datei.', 'Webversion öffnen', 'Beta in Safari'],
     note: 'Unter Windows kann die Meldung „Der Computer wurde durch Windows geschützt“ erscheinen: Das Programm ist nicht mit einem kostenpflichtigen Zertifikat signiert. Klicken Sie auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“. Erlauben Sie unter Android die Installation aus dieser Quelle, wenn das Telefon danach fragt.',
     tousFichiers: 'Alle Versionen und der Quellcode',
     vt: 'Virenprüfung (VirusTotal)',
@@ -289,4 +289,24 @@ for (const l of Object.keys(textes)) {
   fs.mkdirSync(dossier, { recursive: true });
   fs.writeFileSync(path.join(dossier, 'index.html'), page(l));
 }
-console.log(`Site fabriqué (version ${version}) : index.html, nl/index.html, de/index.html`);
+// Pour les moteurs de recherche (Google, Bing) : tout peut être lu, et la liste des pages avec leurs langues.
+fs.writeFileSync(path.join(ici, 'robots.txt'), `User-agent: *
+Allow: /
+
+Sitemap: ${ADRESSE}sitemap.xml
+`);
+const jour = new Date().toISOString().slice(0, 10);
+const autres = Object.keys(textes).map((k) => `    <xhtml:link rel="alternate" hreflang="${k}" href="${ADRESSE}${textes[k].dossier}"/>`).join('\n');
+fs.writeFileSync(
+  path.join(ici, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${Object.keys(textes).map((l) => `  <url>
+    <loc>${ADRESSE}${textes[l].dossier}</loc>
+    <lastmod>${jour}</lastmod>
+${autres}
+  </url>`).join('\n')}
+</urlset>
+`,
+);
+console.log(`Site fabriqué (version ${version}) : index.html, nl/index.html, de/index.html, robots.txt, sitemap.xml`);

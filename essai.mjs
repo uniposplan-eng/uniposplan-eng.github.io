@@ -1,13 +1,14 @@
-// Essai du site et de la version web, dans Chrome (Chromium) et le moteur de Safari (WebKit),
-// en taille PC, iPhone et iPad. Le site est servi comme sur GitHub Pages (racine = ce dossier).
+// Essai du site et de la version web, dans Chromium, Safari (WebKit), Firefox, et les vrais Chrome
+// et Brave (copies d'essai sans installation dans C:/navigateurs-essai, hors d’AppData : Claude y écrit dans un coin isolé où Windows ne trouve plus leurs fichiers), en taille PC,
+// téléphone et tablette. Le site est servi comme sur GitHub Pages (racine = ce dossier).
 //   node essai.mjs              (tout)
-//   node essai.mjs webkit       (un seul moteur)
+//   node essai.mjs webkit       (un seul : chromium, webkit, firefox, chrome, brave)
 //   SITE=https://uniposplan-eng.github.io node essai.mjs   (le site en ligne, après publication)
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium, webkit, devices } from '../logiciel/node_modules/playwright/index.mjs';
+import { chromium, webkit, firefox, devices } from '../logiciel/node_modules/playwright/index.mjs';
 
 const ici = path.dirname(fileURLToPath(import.meta.url));
 const exemple = path.join(ici, '..', 'logiciel', 'src', 'guides', 'exemples', 'maison-dupont.unipos');
@@ -35,12 +36,20 @@ const serveur = EN_LIGNE ? null : http
   .listen(8770);
 const BASE = EN_LIGNE ?? 'http://localhost:8770';
 
-const moteurs = { chromium, webkit };
-const choisis = process.argv[2] ? [process.argv[2]] : ['chromium', 'webkit'];
-const tailles = {
-  PC: { viewport: { width: 1440, height: 900 } },
-  iPhone: devices['iPhone 14 landscape'],
-  iPad: devices['iPad (gen 7)'],
+const copies = 'C:/navigateurs-essai';
+const moteurs = {
+  chromium: () => chromium.launch(),
+  webkit: () => webkit.launch(),
+  firefox: () => firefox.launch({ executablePath: path.join(copies, 'firefox', 'firefox.exe') }),
+  chrome: () => chromium.launch({ executablePath: path.join(copies, 'chrome', 'chrome-win64', 'chrome.exe') }),
+  brave: () => chromium.launch({ executablePath: path.join(copies, 'brave', 'brave.exe') }),
+};
+const choisis = process.argv[2] ? process.argv.slice(2) : ['chromium', 'webkit'];
+// Firefox ne connaît pas le réglage « isMobile » des appareils : on le retire (taille et toucher gardés).
+const appareil = (nom, nomMoteur) => {
+  const d = { ...devices[nom] };
+  if (nomMoteur === 'firefox') delete d.isMobile;
+  return d;
 };
 const resultats = [];
 const noter = (bon, quoi, detail = '') => {
@@ -59,7 +68,12 @@ async function etape(quoi, f) {
 }
 
 for (const nomMoteur of choisis) {
-  const nav = await moteurs[nomMoteur].launch();
+  const nav = await moteurs[nomMoteur]();
+  const tailles = {
+    PC: { viewport: { width: 1440, height: 900 } },
+    iPhone: appareil('iPhone 14 landscape', nomMoteur),
+    iPad: appareil('iPad (gen 7)', nomMoteur),
+  };
   for (const [nomTaille, reglage] of Object.entries(tailles)) {
     const ou = `${nomMoteur} ${nomTaille}`;
     // Chromium ne doit pas prendre les fenêtres de fichiers natives (pas pilotables) : comme Safari,
@@ -184,7 +198,7 @@ for (const nomMoteur of choisis) {
 
   // iPhone tenu debout : le programme demande de le tourner (écran trop étroit, voulu).
   await etape(`${nomMoteur} : iPhone debout, message « tournez »`, async () => {
-    const ctx = await nav.newContext({ ...devices['iPhone 14'] });
+    const ctx = await nav.newContext(appareil('iPhone 14', nomMoteur));
     const page = await ctx.newPage();
     await page.goto(`${BASE}/app/`, { waitUntil: 'load' });
     await page.waitForTimeout(1500);
