@@ -174,6 +174,7 @@ function page(l) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${echapper(x.titrePage)}</title>
   <meta name="description" content="${echapper(x.description)}">
+  <meta name="msvalidate.01" content="63DFE774547B9930CC4E6C93A33C9CF2">
   <link rel="canonical" href="${ADRESSE}${x.dossier}">
   ${alternates}
   <link rel="alternate" hreflang="x-default" href="${ADRESSE}">
