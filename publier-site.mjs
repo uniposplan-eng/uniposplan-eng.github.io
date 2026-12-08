@@ -1,6 +1,6 @@
 // Mise en ligne du site sur GitHub Pages (https://uniposplan-eng.github.io/), SEULEMENT sur son « publie ».
 //   node publier-site.mjs              vérifie seulement (rien n'est envoyé)
-//   node publier-site.mjs --publier    vérifie, puis crée le dépôt si besoin, envoie, active Pages,
+//   node publier-site.mjs --publier --il-a-dit-publie    vérifie, puis crée le dépôt si besoin, envoie, active Pages,
 //                                      attend que le site réponde et met son adresse sur la page du programme
 // Après : SITE=https://uniposplan-eng.github.io node essai.mjs (mêmes essais, sur le site en ligne).
 import { execSync } from "node:child_process";
@@ -13,7 +13,17 @@ const COMPTE = "uniposplan-eng";
 const DEPOT = `${COMPTE}.github.io`;
 const ADRESSE = `https://${DEPOT}/`;
 const AUTEUR_MASQUE = "365725980+uniposplan-eng@users.noreply.github.com";
-const PUBLIER = process.argv.includes("--publier");
+// Deux mots exigés : le 8/12/2026 à 01 h 33, un --publier lancé par erreur a envoyé le site
+// sans son accord (dépôt remis en privé une minute après).
+const PUBLIER =
+  process.argv.includes("--publier") &&
+  process.argv.includes("--il-a-dit-publie");
+if (process.argv.includes("--publier") && !PUBLIER) {
+  console.log(
+    "ARRÊT : --publier seul ne suffit pas. Ajouter --il-a-dit-publie, seulement après son « publie ».",
+  );
+  process.exit(1);
+}
 const sh = (c) =>
   execSync(c, {
     cwd: ici,
