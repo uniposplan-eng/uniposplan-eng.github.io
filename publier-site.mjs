@@ -113,6 +113,12 @@ async function publier() {
       );
     console.log("Dépôt créé.");
   }
+  // Dépôt mis en privé après l'envoi par erreur du 8/12/2026 : le rendre public (Pages en a besoin).
+  const visible = await api("PATCH", `/repos/${COMPTE}/${DEPOT}`, {
+    private: false,
+  });
+  if (visible.statut !== 200)
+    arreter(`dépôt pas rendu public (${visible.statut})`);
   sh(
     `git push --force https://${COMPTE}@github.com/${COMPTE}/${DEPOT}.git HEAD:main`,
   );
