@@ -54,7 +54,8 @@ export default {
 <p>Ces règles valent pour une installation nouvelle. Les anciennes installations ont des dérogations. <cite>Partie 8</cite></p>`],
     ],
     faq: [
-      ['Faut-il refaire le schéma pour une petite modification ?', 'Non. Si la modification n’est pas importante, une courte description datée et signée suffit, avec le nom, la qualité et l’adresse de la personne responsable. Le plan de position, lui, doit toujours montrer la situation actuelle. <cite>3.1.2.1</cite>'],
+      ['Faut-il refaire le schéma pour une petite modification ?', 'Pas si elle est vraiment petite. Quand la modification n’est pas importante, une courte description datée et signée suffit, avec le nom, la qualité et l’adresse de la personne responsable. Le plan de position, lui, doit toujours montrer la situation actuelle. <cite>3.1.2.1</cite>'],
+      ['Quand faut-il un contrôle après des travaux ?', 'Pour toute modification ou extension importante, c’est-à-dire qui a un effet supplémentaire sur la sécurité. Le RGIE cite comme exemples l’ajout d’un circuit dans une habitation et le remplacement du tableau par un tableau différent. Il faut alors un nouveau schéma, un nouveau plan et un contrôle avant la mise en service, limité à la partie ajoutée ou modifiée. En cas de doute, demandez à un organisme agréé. <cite>2.11.2, 3.1.2.1 et 6.4.7.3</cite>'],
       ['Qui signe le schéma ?', 'Quand l’installation est conforme lors du contrôle, la personne responsable des travaux et l’organisme agréé signent et datent le schéma et le plan. <cite>3.1.2.1</cite>'],
       ['Comment indiquer une ancienne partie ?', 'Une partie commencée avant le 1er octobre 1981 porte la mention « partie ancienne » sur le schéma. <cite>3.1.2.1</cite>'],
     ],

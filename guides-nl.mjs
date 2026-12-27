@@ -53,7 +53,8 @@ export default {
 <p>Deze regels gelden voor een nieuwe installatie. Voor oude installaties bestaan er afwijkingen. <cite>Deel 8</cite></p>`],
     ],
     faq: [
-      ['Moet het schema opnieuw voor een kleine wijziging?', 'Nee. Als de wijziging niet belangrijk is, volstaat een korte beschrijving met datum en handtekening, met de naam, de hoedanigheid en het adres van de verantwoordelijke. Het situatieschema moet wel altijd de huidige toestand tonen. <cite>3.1.2.1</cite>'],
+      ['Moet het schema opnieuw voor een kleine wijziging?', 'Niet als ze echt klein is. Als de wijziging niet belangrijk is, volstaat een korte beschrijving met datum en handtekening, met de naam, de hoedanigheid en het adres van de verantwoordelijke. Het situatieschema moet wel altijd de huidige toestand tonen. <cite>3.1.2.1</cite>'],
+      ['Wanneer is een controle nodig na werken?', 'Bij elke belangrijke wijziging of uitbreiding, dus een die een bijkomende impact heeft op de veiligheid. Het AREI noemt als voorbeelden het toevoegen van een kring in een woning en het vervangen van het verdeelbord door een ander bord. Dan zijn een nieuw schema, een nieuw plan en een controle vóór de ingebruikname nodig. Die controle beperkt zich tot het toegevoegde of gewijzigde gedeelte. Twijfelt u? Vraag het aan een erkend organisme. <cite>2.11.2, 3.1.2.1 en 6.4.7.3</cite>'],
       ['Wie ondertekent het schema?', 'Als de installatie bij de controle conform is, ondertekenen en dateren de verantwoordelijke voor het werk en het erkend organisme het eendraadschema en het situatieschema. <cite>3.1.2.1</cite>'],
       ['Hoe duidt u een oud deel aan?', 'Een deel waarvan de uitvoering vóór 1 oktober 1981 begon, krijgt op het schema de vermelding “oude installatie”. <cite>3.1.2.1</cite>'],
     ],

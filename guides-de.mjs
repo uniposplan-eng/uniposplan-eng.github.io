@@ -53,7 +53,8 @@ export default {
 <p>Diese Regeln gelten für eine neue Anlage. Für alte Anlagen gibt es Abweichungen. <cite>Teil 8</cite></p>`],
     ],
     faq: [
-      ['Muss das Schema bei einer kleinen Änderung neu gezeichnet werden?', 'Nein. Ist die Änderung nicht wesentlich, genügt eine kurze Beschreibung mit Datum und Unterschrift sowie Name, Eigenschaft und Adresse des Verantwortlichen. Der Lageplan muss aber immer den aktuellen Stand zeigen. <cite>3.1.2.1</cite>'],
+      ['Muss das Schema bei einer kleinen Änderung neu gezeichnet werden?', 'Nicht, wenn sie wirklich klein ist. Ist die Änderung nicht wesentlich, genügt eine kurze Beschreibung mit Datum und Unterschrift sowie Name, Eigenschaft und Adresse des Verantwortlichen. Der Lageplan muss aber immer den aktuellen Stand zeigen. <cite>3.1.2.1</cite>'],
+      ['Wann ist nach Arbeiten eine Prüfung nötig?', 'Bei jeder wesentlichen Änderung oder Erweiterung, also wenn sie sich zusätzlich auf die Sicherheit auswirkt. Die AREI/RGIE nennt als Beispiele einen zusätzlichen Stromkreis in einer Wohnung und den Austausch des Verteilers gegen ein anderes Modell. Dann sind ein neues Schema, ein neuer Plan und eine Prüfung vor der Ingebrauchnahme nötig. Diese Prüfung beschränkt sich auf den hinzugefügten oder geänderten Teil. Im Zweifel fragen Sie eine zugelassene Stelle. <cite>2.11.2, 3.1.2.1 und 6.4.7.3</cite>'],
       ['Wer unterschreibt das Schema?', 'Ist die Anlage bei der Prüfung konform, unterschreiben und datieren der für die Arbeit Verantwortliche und die zugelassene Stelle das Schema und den Lageplan. <cite>3.1.2.1</cite>'],
       ['Wie kennzeichnet man einen alten Teil?', 'Ein Teil, dessen Errichtung vor dem 1. Oktober 1981 begonnen hat, trägt auf dem Schema den Vermerk „älterer Teil“. <cite>3.1.2.1</cite>'],
     ],
