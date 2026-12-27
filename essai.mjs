@@ -101,7 +101,14 @@ for (const nomMoteur of choisis) {
           large: document.documentElement.scrollWidth > window.innerWidth + 1,
           cassees: [...document.images].filter((i) => i.complete && i.naturalWidth === 0).length,
           liens: [...document.querySelectorAll('a[href*="releases/download"]')].length,
+          videos: document.querySelector('a[href*="youtube.com/playlist"]')?.href.split('list=')[1],
+          ancienne: document.querySelector('#mise-a-jour')?.textContent ?? '',
+          multi: /multifil|meerdradig|mehrpolig|allpolig/i.test(document.body.innerText),
         }));
+        const [liste, phrase] = { '': ['PLLzpfwAM869Q', 'par-dessus l’ancienne'], 'nl/': ['PLMwxCWV04z3M', 'over de oude'], 'de/': ['PLBJsdASdB4Go', 'über die alte'] }[l];
+        if (r.videos !== liste) pb.push(`/${l} liste de vidéos ${r.videos}`);
+        if (!r.ancienne.includes(phrase)) pb.push(`/${l} phrase sur l’ancienne version absente`);
+        if (r.multi) pb.push(`/${l} parle du multifilaire`);
         if (r.large) pb.push(`/${l} déborde`);
         if (r.cassees) pb.push(`/${l} ${r.cassees} images cassées`);
         if (r.liens < 4) pb.push(`/${l} ${r.liens} liens de téléchargement`);
@@ -113,8 +120,31 @@ for (const nomMoteur of choisis) {
     await etape(`${ou} : version web démarre`, async () => {
       await page.goto(`${BASE}/app/`, { waitUntil: 'load' });
       await page.getByRole('button', { name: 'Document', exact: true }).first().waitFor({ timeout: 30000 });
-      return 'onglets affichés';
+      // Huit onglets, jamais le multifilaire (à l'essai chez l'auteur seulement).
+      const onglets = (await page.locator('.onglets-liste button').allTextContents()).map((t) => t.trim());
+      if (onglets.length !== 8 || onglets.some((t) => /multi/i.test(t))) throw new Error(`onglets : ${onglets.join(', ')}`);
+      return `${onglets.length} onglets, pas de multifilaire`;
     });
+
+    // 2 bis. Première ouverture légère : l'IA et le RGIE ne sont pas chargés d'office. Puis une question au RGIE.
+    if (nomTaille === 'PC')
+      await etape(`${ou} : première ouverture légère, puis question au RGIE`, async () => {
+        const gardes = await page.evaluate(async () => {
+          await navigator.serviceWorker.ready;
+          const noms = [];
+          for (const k of await caches.keys()) for (const q of await (await caches.open(k)).keys()) noms.push(new URL(q.url).pathname);
+          return noms;
+        });
+        const lourds = gardes.filter((f) => /\/app\/(ia|rgie|guide)\//.test(f));
+        if (!gardes.length || lourds.length) throw new Error(`${gardes.length} fichiers gardés, en trop : ${lourds.slice(0, 3).join(', ')}`);
+        await page.getByRole('button', { name: 'RGIE', exact: true }).first().click();
+        const champ = page.locator('.rgie-question input');
+        await champ.waitFor({ timeout: 20000 });
+        await champ.fill('Combien de prises maximum par circuit ?');
+        await page.locator('.rgie-question button[type=submit]').click();
+        await page.locator('.rgie-reponse-phrase, .rgie-citation').first().waitFor({ timeout: 60000 });
+        return `${gardes.length} fichiers gardés ; réponse : ${(await page.locator('.rgie-reponse-phrase').allTextContents()).join(' ').slice(0, 90)}`;
+      });
 
     // 3. Ouvrir un dossier (champ de fichier, comme sur iPhone).
     await etape(`${ou} : ouvrir un dossier .unipos`, async () => {

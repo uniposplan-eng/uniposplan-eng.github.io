@@ -11,10 +11,17 @@ const version = JSON.parse(fs.readFileSync(path.join(ici, '..', 'logiciel', 'pac
 const ADRESSE = 'https://uniposplan-eng.github.io/';
 const DEPOT = 'https://github.com/uniposplan-eng/unipos-plan';
 // Analyses VirusTotal des fichiers de la version (à refaire à chaque version : empreintes sha256).
-const ANALYSES = {
+// La version va avec les empreintes : une autre version n'affiche aucun lien, jamais l'analyse d'un autre fichier.
+const ANALYSES_DE = '1.0.37';
+const ANALYSES = version !== ANALYSES_DE ? {} : {
   windows: "541a34c052c907df889aed9c2f73b174d99ffa936b195b68316f44630c6585a9",
   android: "e14741be2fa9ebfd71a2f67348a1385d0d321860ad3b49653e8e9d554bca1e17",
 };
+// Listes de vidéos YouTube, une par langue (les mêmes que logiciel/src/config/videos.ts).
+const VIDEOS = Object.fromEntries(
+  [...fs.readFileSync(path.join(ici, '..', 'logiciel', 'src', 'config', 'videos.ts'), 'utf8').matchAll(/^\s*(fr|nl|de): '([\w-]+)',/gm)]
+    .map((m) => [m[1], `https://www.youtube.com/playlist?list=${m[2]}`]),
+);
 const analyse = (q, texte) => ANALYSES[q] ? `<small><a href="https://www.virustotal.com/gui/file/${ANALYSES[q]}">${texte}</a></small>` : "";
 const fichier = (nom) => `${DEPOT}/releases/download/v${version}/${nom}`;
 
@@ -24,6 +31,9 @@ const ico = {
   verif: '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
   pdf: '<path d="M14 3H6v18h12V7l-4-4z"/><path d="M14 3v4h4M9 13h6M9 17h6M9 9h2"/>',
   trik: '<path d="M4 12h12M12 8l4 4-4 4"/><path d="M20 4v16"/>',
+  materiel: '<path d="M9 5h11M9 12h11M9 19h11"/><path d="M3 5l1.2 1.2L6.5 4M3 12l1.2 1.2L6.5 11M3 19l1.2 1.2L6.5 18"/>',
+  rgie: '<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h5M9 13h5"/>',
+  videos: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',
   appareils: '<rect x="2" y="4" width="14" height="10" rx="1"/><path d="M6 18h6M9 14v4"/><rect x="17" y="8" width="5" height="12" rx="1"/>',
 };
 const picto = (n) => `<div class="pictogramme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ico[n]}</svg></div>`;
@@ -49,7 +59,10 @@ const textes = {
       ['plan', 'Plan de position', 'Sur une photo ou un PDF du plan, avec les symboles officiels du RGIE (tableau 2.23). Un étage par page, relié au schéma.'],
       ['verif', 'Vérification du RGIE', 'Chaque remarque cite l’article concerné. Une erreur n’est signalée que lorsque le RGIE le dit en toutes lettres.'],
       ['pdf', 'Dossier complet en PDF', 'Page de garde et sommaire, schémas, plans, liste des circuits, légende des symboles et étiquettes du coffret.'],
-      ['trik', 'Vos anciens fichiers', 'Ouvre les fichiers Trikker (.trik). Les dossiers UniPos Plan sont enregistrés dans un format ouvert et lisible.'],
+      ['trik', 'Vos anciens fichiers', 'Ouvre les fichiers Trikker (.trik) et Eendraadschema (.eds). Les dossiers UniPos Plan sont enregistrés dans un format ouvert et lisible.'],
+      ['materiel', 'Liste du matériel', 'Une estimation tirée du schéma et du plan : câbles, tubes, boîtiers, prises, disjoncteurs. Chaque quantité se corrige à la main.'],
+      ['rgie', 'Le RGIE dans le programme', 'Le Livre 1 officiel, avec recherche par mots. Posez une question : la réponse arrive avec le texte officiel qui la prouve.'],
+      ['videos', 'Vidéos d’aide', 'De courtes vidéos en français montrent chaque étape, du premier disjoncteur au dossier imprimé.', 'Voir les vidéos'],
       ['appareils', 'Au bureau et sur chantier', 'Windows, Linux, tablette et téléphone Android. Au doigt, au stylet ou à la souris, avec sauvegarde automatique.'],
     ],
     planTitre: 'Du plan au schéma, et inversement',
@@ -61,6 +74,7 @@ const textes = {
     android: ['Android', 'Tablette et téléphone, Android 8 ou plus récent. Le programme prévient quand une nouvelle version sort.', 'Télécharger (.apk)'],
     linux: ['Linux', 'Debian, Ubuntu, Linux Mint, Zorin OS… (.deb), ou toute autre distribution (.AppImage).', 'Télécharger (.deb)', 'AppImage'],
     web: ['iPhone, iPad, Mac', 'Directement dans le navigateur, sans rien installer. Sur iPhone, tenez-le à l’horizontale. Avec Safari, la version web est en bêta : essayée sur le moteur de Safari, pas encore sur des appareils Apple. Enregistrez vos dossiers en fichiers.', 'Ouvrir la version web', 'Bêta sur Safari'],
+    ancienne: '<strong>Vous avez déjà UniPos Plan et il ne se met pas à jour ?</strong> Téléchargez la nouvelle version ici et installez-la par-dessus l’ancienne, une seule fois. Vos dossiers et vos réglages restent.',
     note: 'Sur Windows, un message « Windows a protégé votre ordinateur » peut apparaître : le programme n’est pas signé par un certificat payant. Cliquez sur « Informations complémentaires », puis sur « Exécuter quand même ». Sur Android, autorisez l’installation depuis cette source quand le téléphone le demande.',
     tousFichiers: 'Toutes les versions et le code source',
     vt: 'Analyse antivirus (VirusTotal)',
@@ -90,7 +104,10 @@ const textes = {
       ['plan', 'Situatieschema', 'Op een foto of PDF van het plan, met de officiële symbolen van het AREI. Eén verdieping per pagina, gekoppeld aan het eendraadschema.'],
       ['verif', 'Controle van het AREI', 'Elke opmerking vermeldt het betrokken artikel. Een fout wordt alleen gemeld als het AREI het letterlijk zegt.'],
       ['pdf', 'Volledig dossier als PDF', 'Voorblad en inhoudstafel, schema’s, plannen, lijst van de kringen, legende van de symbolen en etiketten van het verdeelbord.'],
-      ['trik', 'Uw oude bestanden', 'Opent Trikker-bestanden (.trik). Dossiers van UniPos Plan worden opgeslagen in een open, leesbaar formaat.'],
+      ['trik', 'Uw oude bestanden', 'Opent bestanden van Trikker (.trik) en Eendraadschema (.eds). Dossiers van UniPos Plan worden opgeslagen in een open, leesbaar formaat.'],
+      ['materiel', 'Materiaallijst', 'Een schatting op basis van het schema en het plan: kabels, buizen, inbouwdozen, stopcontacten, automaten. Elke hoeveelheid kan met de hand worden aangepast.'],
+      ['rgie', 'Het AREI in het programma', 'Het officiële Boek 1, met zoeken op woorden. Stel een vraag: het antwoord komt met de officiële tekst die het bewijst.'],
+      ['videos', 'Hulpvideo’s', 'Korte video’s in het Nederlands tonen elke stap, van de eerste automaat tot het afgedrukte dossier.', 'Video’s bekijken'],
       ['appareils', 'Op kantoor en op de werf', 'Windows, Linux, Android-tablet en -telefoon. Met de vinger, de stylus of de muis, met automatische back-up.'],
     ],
     planTitre: 'Van plan naar schema, en omgekeerd',
@@ -102,6 +119,7 @@ const textes = {
     android: ['Android', 'Tablet en telefoon, Android 8 of recenter. Het programma meldt wanneer er een nieuwe versie is.', 'Downloaden (.apk)'],
     linux: ['Linux', 'Debian, Ubuntu, Linux Mint, Zorin OS… (.deb), of elke andere distributie (.AppImage).', 'Downloaden (.deb)', 'AppImage'],
     web: ['iPhone, iPad, Mac', 'Rechtstreeks in de browser, zonder iets te installeren. Houd een iPhone horizontaal. In Safari is de webversie in bèta: getest op de motor van Safari, nog niet op Apple-toestellen. Sla uw dossiers op als bestand.', 'Webversie openen', 'Bèta in Safari'],
+    ancienne: '<strong>Hebt u UniPos Plan al en wordt het niet bijgewerkt?</strong> Download de nieuwe versie hier en installeer ze één keer over de oude. Uw dossiers en instellingen blijven behouden.',
     note: 'Op Windows kan de melding “Windows heeft uw pc beschermd” verschijnen: het programma is niet ondertekend met een betalend certificaat. Klik op “Meer informatie” en daarna op “Toch uitvoeren”. Sta op Android de installatie vanaf deze bron toe wanneer de telefoon erom vraagt.',
     tousFichiers: 'Alle versies en de broncode',
     vt: 'Antivirusscan (VirusTotal)',
@@ -131,7 +149,10 @@ const textes = {
       ['plan', 'Lageplan', 'Auf einem Foto oder PDF des Plans, mit den offiziellen Symbolen der AREI/RGIE. Ein Stockwerk pro Seite, mit dem Einlinienschema verknüpft.'],
       ['verif', 'Prüfung nach AREI/RGIE', 'Jeder Hinweis nennt den betreffenden Artikel. Ein Fehler wird nur gemeldet, wenn die Vorschrift es ausdrücklich sagt.'],
       ['pdf', 'Vollständige Akte als PDF', 'Deckblatt und Inhaltsverzeichnis, Schemas, Pläne, Liste der Stromkreise, Symbollegende und Etiketten des Verteilers.'],
-      ['trik', 'Ihre alten Dateien', 'Öffnet Trikker-Dateien (.trik). Akten von UniPos Plan werden in einem offenen, lesbaren Format gespeichert.'],
+      ['trik', 'Ihre alten Dateien', 'Öffnet Dateien von Trikker (.trik) und Eendraadschema (.eds). Akten von UniPos Plan werden in einem offenen, lesbaren Format gespeichert.'],
+      ['materiel', 'Materialliste', 'Eine Schätzung aus Schema und Plan: Kabel, Rohre, Dosen, Steckdosen, Leitungsschutzschalter. Jede Menge lässt sich von Hand ändern.'],
+      ['rgie', 'Die AREI/RGIE im Programm', 'Das offizielle Buch 1 mit Wortsuche. Stellen Sie eine Frage: Die Antwort kommt mit dem offiziellen Text, der sie belegt.'],
+      ['videos', 'Hilfevideos', 'Kurze Videos auf Deutsch zeigen jeden Schritt, vom ersten Leitungsschutzschalter bis zur gedruckten Akte.', 'Videos ansehen'],
       ['appareils', 'Im Büro und auf der Baustelle', 'Windows, Linux, Android-Tablet und -Telefon. Mit Finger, Stift oder Maus, mit automatischer Sicherung.'],
     ],
     planTitre: 'Vom Plan zum Schema und umgekehrt',
@@ -143,6 +164,7 @@ const textes = {
     android: ['Android', 'Tablet und Telefon, Android 8 oder neuer. Das Programm meldet, wenn eine neue Version erscheint.', 'Herunterladen (.apk)'],
     linux: ['Linux', 'Debian, Ubuntu, Linux Mint, Zorin OS… (.deb) oder jede andere Distribution (.AppImage).', 'Herunterladen (.deb)', 'AppImage'],
     web: ['iPhone, iPad, Mac', 'Direkt im Browser, ohne Installation. Halten Sie ein iPhone quer. In Safari ist die Webversion eine Beta: mit der Safari-Engine getestet, noch nicht auf Apple-Geräten. Speichern Sie Ihre Akten als Datei.', 'Webversion öffnen', 'Beta in Safari'],
+    ancienne: '<strong>Sie haben UniPos Plan schon und es aktualisiert sich nicht?</strong> Laden Sie die neue Version hier herunter und installieren Sie sie ein einziges Mal über die alte. Ihre Akten und Einstellungen bleiben erhalten.',
     note: 'Unter Windows kann die Meldung „Der Computer wurde durch Windows geschützt“ erscheinen: Das Programm ist nicht mit einem kostenpflichtigen Zertifikat signiert. Klicken Sie auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“. Erlauben Sie unter Android die Installation aus dieser Quelle, wenn das Telefon danach fragt.',
     tousFichiers: 'Alle Versionen und der Quellcode',
     vt: 'Virenprüfung (VirusTotal)',
@@ -222,7 +244,7 @@ function page(l) {
           <p>${x.fonctionsChapeau}</p>
         </div>
         <div class="grille">
-          ${x.fonctions.map(([p, t, d]) => `<div class="carte">${picto(p)}<h3>${t}</h3><p>${d}</p></div>`).join('\n          ')}
+          ${x.fonctions.map(([p, t, d, lien]) => `<div class="carte">${picto(p)}<h3>${t}</h3><p>${d}${lien ? ` <a href="${VIDEOS[l]}">${lien}</a>` : ''}</p></div>`).join('\n          ')}
         </div>
       </div>
     </section>
@@ -250,6 +272,7 @@ function page(l) {
           <div class="systeme"><h3>${x.linux[0]}</h3><p>${x.linux[1]}</p><a class="bouton plein" href="${fichier(`UniPos-Plan-${version}_amd64.deb`)}">${x.linux[2]}</a><a class="bouton vide second" href="${fichier(`UniPos-Plan-${version}_amd64.AppImage`)}">${x.linux[3]}</a></div>
           <div class="systeme"><h3>${x.web[0]} <span class="etiquette">${x.web[3]}</span></h3><p>${x.web[1]}</p><a class="bouton vide" href="${r}app/">${x.web[2]}</a></div>
         </div>
+        <div class="note" id="mise-a-jour">${x.ancienne}</div>
         <div class="note">${x.note} <a href="${DEPOT}/releases">${x.tousFichiers}</a>.</div>
       </div>
     </section>

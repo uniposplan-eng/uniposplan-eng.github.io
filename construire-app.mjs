@@ -43,15 +43,16 @@ fs.writeFileSync(
   ),
 );
 
-// Fichiers gardés dès la première ouverture : tout sauf les images des guides (gardées quand on
-// les regarde, pour ne pas charger 15 Mo d'office sur un téléphone).
+// Fichiers gardés dès la première ouverture : tout sauf les images des guides, l'IA et les
+// pages du RGIE (gardées quand on s'en sert, pour ne pas charger 200 Mo d'office sur un téléphone).
+const A_LA_DEMANDE = ['guide', 'ia', 'rgie'];
 const liste = [];
 const parcourir = (d, rel = '') => {
   for (const f of fs.readdirSync(d)) {
     const p = path.join(d, f);
     const r = rel ? `${rel}/${f}` : f;
     if (fs.statSync(p).isDirectory()) {
-      if (r !== 'guide') parcourir(p, r);
+      if (!A_LA_DEMANDE.includes(r)) parcourir(p, r);
     } else if (r !== 'sw.js') liste.push(r);
   }
 };
