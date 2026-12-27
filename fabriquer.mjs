@@ -11,7 +11,7 @@ import { cartesGuides, CLES, corpsGuide, GUIDES, MOTS } from './guides.mjs';
 const ici = path.dirname(fileURLToPath(import.meta.url));
 const version = JSON.parse(fs.readFileSync(path.join(ici, '..', 'logiciel', 'package.json'), 'utf8')).version;
 // Fichiers Linux : version à part, ils se fabriquent sous Linux et peuvent sortir après les autres.
-const LINUX_DE = '1.0.118';
+const LINUX_DE = '1.0.119';
 const ADRESSE = 'https://uniposplan-eng.github.io/';
 const DEPOT = 'https://github.com/uniposplan-eng/unipos-plan';
 // Analyses VirusTotal des fichiers de la version (à refaire à chaque version : empreintes sha256).
