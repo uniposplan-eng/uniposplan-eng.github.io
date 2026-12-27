@@ -122,7 +122,7 @@ export default {
     carte: 'Stopcontacten, schakelaars, verlichting, beveiliging, toestellen.',
     video: null,
     avant: `
-<p>Deze symbolen dienen zowel voor het <a href="[[schema]]">eendraadschema</a> als voor het <a href="[[plan]]">situatieschema</a>. De namen komen uit het reglement: daar heet een stopcontact een “contactdoos”. <cite>AREI, Boek 1, hoofdstuk 2.13</cite></p>
+<p>Deze symbolen dienen zowel voor het <a href="[[schema]]">eendraadschema</a> als voor het <a href="[[plan]]">situatieschema</a>. De namen volgen de tekst van het reglement: daar heet een stopcontact een “contactdoos”. <cite>AREI, Boek 1, hoofdstuk 2.13</cite></p>
 <p>Hebt u een symbool nodig dat niet in de tabel staat? U mag een ander gebruiken als het duidelijk identificeerbaar is en in de legende wordt uitgelegd. <cite>3.1.2.1</cite></p>`,
     parties: { E: 'Schakelaars en bediening', F: 'Stopcontacten (contactdozen)', G: 'Verlichting en toestellen', D: 'Beveiliging en aarding', C: 'Kabels en buizen', B: 'Verdeelborden en dozen', H: 'Bronnen', J: 'Domotica', A: 'Aard van de stroom' },
     blocs: [],
@@ -158,9 +158,10 @@ export default {
 </ul>`],
       ['Goed om te weten', `
 <ul>
+<li><strong>Versie van Trikker:</strong> het openen is gecontroleerd met bestanden van Trikker 1.5. Bij een bestand van Trikker 2 waarschuwt het programma dat het formaat nog niet is gecontroleerd.</li>
+<li>Sommige aantekeningen worden niet overgenomen. Het programma meldt welke.</li>
 <li>Een element dat het programma niet kent, wordt vervangen door een klein toestel met een “?”, dat u met de hand verbetert.</li>
 <li>Een symbool op het plan dat niet in het schema bestaat, wordt niet overgenomen. Het programma zegt hoeveel het er zijn.</li>
-<li>Het openen is gecontroleerd met bestanden van Trikker 1. Bij een bestand van een recentere versie waarschuwt het programma dat het formaat nog niet is gecontroleerd.</li>
 <li>UniPos Plan leest .trik-bestanden, maar maakt er geen.</li>
 </ul>
 <p>Vergelijk het resultaat altijd met het origineel voor u het afdrukt.</p>`],

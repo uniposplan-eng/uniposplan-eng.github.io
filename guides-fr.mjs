@@ -123,7 +123,7 @@ export default {
     carte: 'Prises, interrupteurs, éclairage, protections, appareils.',
     video: null,
     avant: `
-<p>Ces symboles servent à la fois pour le <a href="[[schema]]">schéma unifilaire</a> et pour le <a href="[[plan]]">plan de position</a>. Les noms sont ceux du règlement. <cite>RGIE, Livre 1, chapitre 2.13</cite></p>
+<p>Ces symboles servent à la fois pour le <a href="[[schema]]">schéma unifilaire</a> et pour le <a href="[[plan]]">plan de position</a>. Les noms suivent le texte du règlement. <cite>RGIE, Livre 1, chapitre 2.13</cite></p>
 <p>Il vous faut un symbole qui n’est pas dans le tableau ? Vous pouvez en utiliser un autre s’il est clairement identifiable et expliqué dans la légende. <cite>3.1.2.1</cite></p>`,
     parties: { E: 'Interrupteurs et commandes', F: 'Prises de courant', G: 'Éclairage et appareils', D: 'Protections et terre', C: 'Câbles et tubes', B: 'Tableaux et boîtes', H: 'Sources', J: 'Domotique', A: 'Nature du courant' },
     blocs: [],
@@ -159,9 +159,10 @@ export default {
 </ul>`],
       ['Ce qu’il faut savoir', `
 <ul>
+<li><strong>Version de Trikker :</strong> l’ouverture a été vérifiée avec des fichiers de Trikker 1.5. Pour un fichier de Trikker 2, le programme prévient que le format n’a pas encore été vérifié.</li>
+<li>Certaines annotations ne sont pas reprises. Le programme les signale.</li>
 <li>Un élément que le programme ne connaît pas est remplacé par un petit appareil marqué « ? », à corriger à la main.</li>
 <li>Un symbole du plan qui n’existe pas dans le schéma n’est pas repris. Le programme vous dit combien.</li>
-<li>L’ouverture a été vérifiée avec des fichiers de Trikker 1. Pour un fichier d’une version plus récente, le programme prévient que le format n’a pas encore été vérifié.</li>
 <li>UniPos Plan lit les fichiers .trik, mais n’en écrit pas.</li>
 </ul>
 <p>Comparez toujours le résultat avec l’original avant de l’imprimer.</p>`],

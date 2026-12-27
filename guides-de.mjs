@@ -122,7 +122,7 @@ export default {
     carte: 'Steckdosen, Schalter, Beleuchtung, Schutzgeräte, Geräte.',
     video: null,
     avant: `
-<p>Diese Symbole gelten für das <a href="[[schema]]">Einlinienschema</a> und für den <a href="[[plan]]">Lageplan</a>. Die Namen stammen aus der Vorschrift. <cite>AREI/RGIE, Buch 1, Kapitel 2.13</cite></p>
+<p>Diese Symbole gelten für das <a href="[[schema]]">Einlinienschema</a> und für den <a href="[[plan]]">Lageplan</a>. Die Namen folgen dem Text der Vorschrift. <cite>AREI/RGIE, Buch 1, Kapitel 2.13</cite></p>
 <p>Sie brauchen ein Symbol, das nicht in der Tabelle steht? Sie dürfen ein anderes verwenden, wenn es eindeutig erkennbar ist und in der Legende erklärt wird. <cite>3.1.2.1</cite></p>`,
     parties: { E: 'Schalter und Steuerung', F: 'Steckdosen', G: 'Beleuchtung und Geräte', D: 'Schutzgeräte und Erdung', C: 'Kabel und Rohre', B: 'Verteiler und Dosen', H: 'Quellen', J: 'Hausautomation', A: 'Stromart' },
     blocs: [],
@@ -135,7 +135,7 @@ export default {
   trikker: {
     dossier: 'trikker-datei-oeffnen/',
     titre: 'Eine Trikker-Datei (.trik) kostenlos öffnen',
-    description: 'So öffnen Sie eine .trik-Datei kostenlos mit UniPos Plan, unter Windows, Android, Linux oder im Browser, und das wird übernommen.',
+    description: 'So öffnen Sie eine .trik-Datei kostenlos mit UniPos Plan, unter Windows, Android, Linux oder im Browser. Mit einer Liste dessen, was übernommen wird.',
     h1: 'Eine Trikker-Datei (.trik) kostenlos öffnen',
     chapeau: 'Sie haben eine .trik-Datei erhalten? UniPos Plan öffnet sie kostenlos, und Sie können daran weiterarbeiten.',
     carte: 'Ihre .trik- und .eds-Dateien kostenlos weiterverwenden.',
@@ -158,9 +158,10 @@ export default {
 </ul>`],
       ['Gut zu wissen', `
 <ul>
+<li><strong>Trikker-Version:</strong> Das Öffnen wurde mit Dateien von Trikker 1.5 geprüft. Bei einer Datei von Trikker 2 weist das Programm darauf hin, dass das Format noch nicht geprüft wurde.</li>
+<li>Manche Anmerkungen werden nicht übernommen. Das Programm meldet sie.</li>
 <li>Ein Element, das das Programm nicht kennt, wird durch ein kleines Gerät mit „?“ ersetzt, das Sie von Hand korrigieren.</li>
 <li>Ein Symbol auf dem Plan, das im Schema nicht vorkommt, wird nicht übernommen. Das Programm nennt die Anzahl.</li>
-<li>Das Öffnen wurde mit Dateien von Trikker 1 geprüft. Bei einer Datei aus einer neueren Version weist das Programm darauf hin, dass das Format noch nicht geprüft wurde.</li>
 <li>UniPos Plan liest .trik-Dateien, erstellt aber keine.</li>
 </ul>
 <p>Vergleichen Sie das Ergebnis immer mit dem Original, bevor Sie es drucken.</p>`],

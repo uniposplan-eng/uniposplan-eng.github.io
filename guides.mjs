@@ -35,7 +35,7 @@ function grilleSymboles(l, parties) {
     .map(([p, titre]) => {
       const cartes = Object.entries(symboles)
         .filter(([, s]) => s.partie === p)
-        .map(([id, s]) => `<li>${s.svg.replace(' role="img"', ' aria-hidden="true"')}<span>${l === 'fr' ? s.fr : parId[id][l]}</span></li>`)
+        .map(([id, s]) => `<li>${s.svg.replace(' role="img"', ' aria-hidden="true"').replace('type A', l === 'de' ? 'Typ A' : 'type A')}<span>${l === 'fr' ? s.fr : parId[id][l]}</span></li>`)
         .join('\n');
       return `<h2 id="${p.toLowerCase()}">${titre}</h2>\n<ul class="symboles">\n${cartes}\n</ul>`;
     })
