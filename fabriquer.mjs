@@ -10,6 +10,8 @@ import { cartesGuides, CLES, corpsGuide, GUIDES, MOTS } from './guides.mjs';
 
 const ici = path.dirname(fileURLToPath(import.meta.url));
 const version = JSON.parse(fs.readFileSync(path.join(ici, '..', 'logiciel', 'package.json'), 'utf8')).version;
+// Fichiers Linux : version à part, ils se fabriquent sous Linux et peuvent sortir après les autres.
+const LINUX_DE = '1.0.118';
 const ADRESSE = 'https://uniposplan-eng.github.io/';
 const DEPOT = 'https://github.com/uniposplan-eng/unipos-plan';
 // Analyses VirusTotal des fichiers de la version (à refaire à chaque version : empreintes sha256).
@@ -26,6 +28,7 @@ const VIDEOS = Object.fromEntries(
 );
 const analyse = (q, texte) => ANALYSES[q] ? `<small><a href="https://www.virustotal.com/gui/file/${ANALYSES[q]}">${texte}</a></small>` : "";
 const fichier = (nom) => `${DEPOT}/releases/download/v${version}/${nom}`;
+const fichierLinux = (sorte) => `${DEPOT}/releases/download/v${LINUX_DE}/UniPos-Plan-${LINUX_DE}_amd64.${sorte}`;
 
 const ico = {
   schema: '<path d="M4 20h16M6 20V9m6 11V5m6 15v-8M4 9h4M10 5h4M16 12h4"/>',
@@ -255,7 +258,7 @@ function page(l, cle) {
         <div class="systemes">
           <div class="systeme"><h3>${x.windows[0]}</h3><p>${x.windows[1]}</p><a class="bouton plein" href="${fichier(`UniPos-Plan-${version}-setup.exe`)}">${x.windows[2]}</a>${analyse('windows', x.vt)}</div>
           <div class="systeme"><h3>${x.android[0]}</h3><p>${x.android[1]}</p><a class="bouton plein" href="${fichier(`UniPos-Plan-${version}.apk`)}">${x.android[2]}</a>${analyse('android', x.vt)}</div>
-          <div class="systeme"><h3>${x.linux[0]}</h3><p>${x.linux[1]}</p><a class="bouton plein" href="${fichier(`UniPos-Plan-${version}_amd64.deb`)}">${x.linux[2]}</a><a class="bouton vide second" href="${fichier(`UniPos-Plan-${version}_amd64.AppImage`)}">${x.linux[3]}</a></div>
+          <div class="systeme"><h3>${x.linux[0]}</h3><p>${x.linux[1]}</p><a class="bouton plein" href="${fichierLinux('deb')}">${x.linux[2]}</a><a class="bouton vide second" href="${fichierLinux('AppImage')}">${x.linux[3]}</a></div>
           <div class="systeme"><h3>${x.web[0]} <span class="etiquette">${x.web[3]}</span></h3><p>${x.web[1]}</p><a class="bouton vide" href="${r}app/">${x.web[2]}</a></div>
         </div>
         <div class="note" id="mise-a-jour">${x.ancienne}</div>

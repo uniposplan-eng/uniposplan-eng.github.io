@@ -3,14 +3,14 @@ var e=`{
   "versionFormat": 2,
   "infos": {
     "client": {
-      "nom": "Familie Dupont (verzonnen klant)",
+      "nom": "Familie Dupont (erfundener Kunde)",
       "adresse": {
-        "rue": "Voorbeeldstraat",
+        "rue": "Beispielstraße",
         "numero": "34",
         "boite": "",
         "codePostal": "4000",
-        "commune": "Luik",
-        "pays": "België"
+        "commune": "Lüttich",
+        "pays": "Belgien"
       },
       "telephone": "04 000 00 00",
       "gsm": "",
@@ -25,7 +25,7 @@ var e=`{
         "boite": "",
         "codePostal": "",
         "commune": "",
-        "pays": "België"
+        "pays": "Belgien"
       },
       "ean": "541400000000000034",
       "gestionnaireReseau": "",
@@ -33,19 +33,19 @@ var e=`{
       "epoque": ""
     },
     "installateur": {
-      "nom": "Elektriciteit Voorbeeld",
+      "nom": "Elektro Beispiel",
       "adresse": {
-        "rue": "Stroomstraat",
+        "rue": "Stromstraße",
         "numero": "1",
         "boite": "",
         "codePostal": "4000",
-        "commune": "Luik",
-        "pays": "België"
+        "commune": "Lüttich",
+        "pays": "Belgien"
       },
       "telephone": "",
       "gsm": "",
       "email": "",
-      "qualite": "Elektrotechnisch installateur",
+      "qualite": "Elektroinstallateur",
       "tva": "",
       "client": false
     },
@@ -57,7 +57,7 @@ var e=`{
         "boite": "",
         "codePostal": "",
         "commune": "",
-        "pays": "België"
+        "pays": "Belgien"
       },
       "telephone": "",
       "gsm": "",
@@ -66,7 +66,7 @@ var e=`{
     "reseau": {
       "tension": "3 × 400 V + N ~ 50 Hz",
       "schemaTerre": "TT",
-      "priseTerre": "Aardingslus"
+      "priseTerre": "Erdungsring"
     },
     "version": {
       "numero": "1",
@@ -84,8 +84,8 @@ var e=`{
         "id": "24c7c9e5-7067-42ea-84e7-29fab56bf58e",
         "type": "cable",
         "proprietes": {
-          "typeCable": "XVB",
-          "classeFeu": "Cca",
+          "typeCable": "EXVB",
+          "classeFeu": "",
           "nbConducteurs": 4,
           "terre": false,
           "section": 10,
@@ -193,7 +193,7 @@ var e=`{
     "pages": [
       {
         "id": "17035ae2-f56f-406f-8b8f-853f750efd37",
-        "titre": "Gelijkvloers",
+        "titre": "Erdgeschoss",
         "elements": [
           {
             "id": "m1",
@@ -551,7 +551,7 @@ var e=`{
               "x": 2050,
               "y": 1100
             },
-            "texte": "Bureau",
+            "texte": "Büro",
             "taille": 2,
             "angle": 0
           },
@@ -562,7 +562,7 @@ var e=`{
               "x": 5200,
               "y": 1100
             },
-            "texte": "Eetkamer",
+            "texte": "Esszimmer",
             "taille": 2,
             "angle": 0
           },
@@ -573,7 +573,7 @@ var e=`{
               "x": 8250,
               "y": 1100
             },
-            "texte": "Keuken",
+            "texte": "Küche",
             "taille": 2,
             "angle": 0
           },
@@ -584,7 +584,7 @@ var e=`{
               "x": 1450,
               "y": 4150
             },
-            "texte": "Wc",
+            "texte": "WC",
             "taille": 2,
             "angle": 0
           },
@@ -595,10 +595,10 @@ var e=`{
               "x": 1500,
               "y": 5960
             },
-            "texte": "Wasplaats",
+            "texte": "Waschküche",
             "taille": 2,
             "angle": 0,
-            "reduction": 0.96
+            "reduction": 0.79
           },
           {
             "id": "m30",
@@ -607,7 +607,7 @@ var e=`{
               "x": 3800,
               "y": 5250
             },
-            "texte": "Hal",
+            "texte": "Flur",
             "taille": 2,
             "angle": 0
           },
@@ -618,9 +618,10 @@ var e=`{
               "x": 7400,
               "y": 6700
             },
-            "texte": "Living",
+            "texte": "Wohnen",
             "taille": 2,
-            "angle": 0
+            "angle": 0,
+            "reduction": 0.82
           },
           {
             "id": "m32",
@@ -629,7 +630,7 @@ var e=`{
               "x": 11800,
               "y": 6000
             },
-            "texte": "Terras",
+            "texte": "Terrasse",
             "taille": 2,
             "angle": 0
           },
@@ -1347,7 +1348,7 @@ var e=`{
       },
       {
         "id": "30bc33db-7d71-4109-b260-dc2dbc569169",
-        "titre": "Verdieping",
+        "titre": "Obergeschoss",
         "elements": [
           {
             "id": "m34",
@@ -1584,7 +1585,7 @@ var e=`{
               "x": 1950,
               "y": 1100
             },
-            "texte": "Badkamer",
+            "texte": "Badezimmer",
             "taille": 2,
             "angle": 0
           },
@@ -1595,10 +1596,9 @@ var e=`{
               "x": 6750,
               "y": 1100
             },
-            "texte": "Slaapkamer 1",
+            "texte": "Zimmer 1",
             "taille": 2,
-            "angle": 0,
-            "reduction": 0.77
+            "angle": 0
           },
           {
             "id": "m52",
@@ -1607,10 +1607,9 @@ var e=`{
               "x": 8300,
               "y": 3800
             },
-            "texte": "Overloop",
+            "texte": "Flur",
             "taille": 2,
-            "angle": 0,
-            "reduction": 0.66
+            "angle": 0
           },
           {
             "id": "m53",
@@ -1619,7 +1618,7 @@ var e=`{
               "x": 2000,
               "y": 3800
             },
-            "texte": "Trap",
+            "texte": "Treppe",
             "taille": 2,
             "angle": 0
           },
@@ -1630,10 +1629,9 @@ var e=`{
               "x": 2650,
               "y": 6700
             },
-            "texte": "Slaapkamer 2",
+            "texte": "Zimmer 2",
             "taille": 2,
-            "angle": 0,
-            "reduction": 0.77
+            "angle": 0
           },
           {
             "id": "m55",
@@ -1642,10 +1640,9 @@ var e=`{
               "x": 7450,
               "y": 6700
             },
-            "texte": "Slaapkamer 3",
+            "texte": "Zimmer 3",
             "taille": 2,
-            "angle": 0,
-            "reduction": 0.77
+            "angle": 0
           }
         ],
         "symboles": [

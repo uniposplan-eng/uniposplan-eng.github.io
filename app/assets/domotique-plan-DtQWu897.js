@@ -84,8 +84,8 @@ var e=`{
         "id": "d9f2a3a2-93c3-462b-9ca2-fef7b16917a8",
         "type": "cable",
         "proprietes": {
-          "typeCable": "XVB",
-          "classeFeu": "Cca",
+          "typeCable": "EXVB",
+          "classeFeu": "",
           "nbConducteurs": 4,
           "terre": false,
           "section": 10,
