@@ -35,6 +35,10 @@ const arreter = (m) => {
   process.exit(1);
 };
 
+// 0. Seulement la branche du site en ligne : les brouillons vivent sur d'autres branches (site-guides).
+const branche = sh("git branch --show-current");
+if (branche !== "master") arreter(`branche « ${branche} » : brouillon, à fusionner d'abord dans master.`);
+
 // 1. Rien de privé ne part.
 if (sh("git status --porcelain"))
   arreter("des changements ne sont pas enregistrés dans Git (git status).");

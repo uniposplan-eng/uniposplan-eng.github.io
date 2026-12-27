@@ -113,3 +113,42 @@ footer a { color: var(--doux); }
   .haut { padding-top: 48px; }
   .retour { padding: 32px 26px; }
 }
+
+/* Pages d'explication */
+.cartes-guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+a.carte { color: var(--texte); transition: border-color 0.15s; }
+a.carte:hover { text-decoration: none; border-color: var(--bleu); }
+a.carte h3 { color: var(--bleu); }
+.guide .etroit { max-width: 860px; padding-top: 32px; padding-bottom: 72px; }
+.guide h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-top: 18px; }
+.guide h2 { font-size: clamp(1.3rem, 2.4vw, 1.65rem); margin: 48px 0 14px; }
+.guide .chapeau { font-size: 1.15rem; margin: 16px 0 0; }
+.guide li { margin: 8px 0; }
+.guide main p > a, .guide li a, .guide dd a, .guide p a:not(.bouton) { text-decoration: underline; text-underline-offset: 3px; }
+.guide cite { font-style: normal; font-size: 0.85rem; color: var(--doux); white-space: nowrap; }
+.guide cite::before { content: "("; }
+.guide cite::after { content: ")"; }
+.fil { font-size: 0.9rem; color: var(--doux); }
+.guide .video { margin: 24px 0 0; }
+.guide figure { margin: 24px 0 0; border: 1px solid var(--trait); border-radius: var(--rayon); padding: 14px; background: #fff; }
+.guide figcaption { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--trait); font-size: 0.88rem; color: var(--doux); }
+.etapes { padding-left: 24px; }
+.etapes li { padding-left: 6px; margin: 12px 0; }
+.etapes li::marker { font-weight: 700; color: var(--bleu); }
+.tableau { overflow-x: auto; }
+.tableau table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+.tableau th, .tableau td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--trait); }
+.tableau th { color: var(--encre); font-weight: 600; }
+.symboles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.guide .symboles li { margin: 0; border: 1px solid var(--trait); border-radius: 12px; padding: 16px 12px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; font-size: 0.86rem; line-height: 1.4; }
+.symboles span { width: 100%; overflow-wrap: anywhere; hyphens: auto; }
+.symboles svg { height: 72px; width: 100%; color: var(--encre); }
+.questions dt { font-weight: 600; color: var(--encre); margin-top: 20px; }
+.questions dd { margin: 6px 0 0; }
+.guide .retour { margin-top: 56px; }
+.guide .retour h2 { margin: 0; }
+.deux-boutons { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 640px) {
+  .symboles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+}
+.guide figure img[src*="detail"] { max-width: 640px; width: 100%; margin: 0 auto; }

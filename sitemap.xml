@@ -21,4 +21,88 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://uniposplan-eng.github.io/nl/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://uniposplan-eng.github.io/de/"/>
   </url>
+  <url>
+    <loc>https://uniposplan-eng.github.io/schema-unifilaire/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://uniposplan-eng.github.io/schema-unifilaire/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://uniposplan-eng.github.io/nl/eendraadschema/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://uniposplan-eng.github.io/de/einlinienschema/"/>
+  </url>
+  <url>
+    <loc>https://uniposplan-eng.github.io/nl/eendraadschema/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://uniposplan-eng.github.io/schema-unifilaire/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://uniposplan-eng.github.io/nl/eendraadschema/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://uniposplan-eng.github.io/de/einlinienschema/"/>
+  </url>
+  <url>
+    <loc>https://uniposplan-eng.github.io/de/einlinienschema/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://uniposplan-eng.github.io/schema-unifilaire/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://uniposplan-eng.github.io/nl/eendraadschema/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://uniposplan-eng.github.io/de/einlinienschema/"/>
+  </url>
+  <url>
+    <loc>https://uniposplan-eng.github.io/plan-de-position/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://uniposplan-eng.github.io/plan-de-position/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://uniposplan-eng.github.io/nl/situatieschema/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://uniposplan-eng.github.io/de/lageplan/"/>
+  </url>
+  <url>
+    <loc>https://uniposplan-eng.github.io/nl/situatieschema/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://uniposplan-eng.github.io/plan-de-position/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://uniposplan-eng.github.io/nl/situatieschema/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://uniposplan-eng.github.io/de/lageplan/"/>
+  </url>
+  <url>
+    <loc>https://uniposplan-eng.github.io/de/lageplan/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://uniposplan-eng.github.io/plan-de-position/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://uniposplan-eng.github.io/nl/situatieschema/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://uniposplan-eng.github.io/de/lageplan/"/>
+  </url>
+  <url>
+    <loc>https://uniposplan-eng.github.io/symboles-rgie/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://uniposplan-eng.github.io/symboles-rgie/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://uniposplan-eng.github.io/nl/symbolen-arei/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://uniposplan-eng.github.io/de/symbole-arei/"/>
+  </url>
+  <url>
+    <loc>https://uniposplan-eng.github.io/nl/symbolen-arei/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://uniposplan-eng.github.io/symboles-rgie/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://uniposplan-eng.github.io/nl/symbolen-arei/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://uniposplan-eng.github.io/de/symbole-arei/"/>
+  </url>
+  <url>
+    <loc>https://uniposplan-eng.github.io/de/symbole-arei/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://uniposplan-eng.github.io/symboles-rgie/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://uniposplan-eng.github.io/nl/symbolen-arei/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://uniposplan-eng.github.io/de/symbole-arei/"/>
+  </url>
+  <url>
+    <loc>https://uniposplan-eng.github.io/ouvrir-fichier-trikker/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://uniposplan-eng.github.io/ouvrir-fichier-trikker/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://uniposplan-eng.github.io/nl/trikker-bestand-openen/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://uniposplan-eng.github.io/de/trikker-datei-oeffnen/"/>
+  </url>
+  <url>
+    <loc>https://uniposplan-eng.github.io/nl/trikker-bestand-openen/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://uniposplan-eng.github.io/ouvrir-fichier-trikker/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://uniposplan-eng.github.io/nl/trikker-bestand-openen/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://uniposplan-eng.github.io/de/trikker-datei-oeffnen/"/>
+  </url>
+  <url>
+    <loc>https://uniposplan-eng.github.io/de/trikker-datei-oeffnen/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://uniposplan-eng.github.io/ouvrir-fichier-trikker/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://uniposplan-eng.github.io/nl/trikker-bestand-openen/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://uniposplan-eng.github.io/de/trikker-datei-oeffnen/"/>
+  </url>
 </urlset>

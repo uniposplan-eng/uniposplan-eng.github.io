@@ -1,10 +1,12 @@
-// Fabrique les trois pages du site (français, néerlandais, allemand) à partir d'un seul modèle.
+// Fabrique les pages du site (français, néerlandais, allemand) : l'accueil à partir d'un seul modèle,
+// et les pages d'explication (guides.mjs).
 // Les liens de téléchargement portent le numéro de la dernière version : refaire après chaque
 // publication (node fabriquer.mjs), la version est lue dans ..\logiciel\package.json.
 //   node fabriquer.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { cartesGuides, CLES, corpsGuide, GUIDES, MOTS } from './guides.mjs';
 
 const ici = path.dirname(fileURLToPath(import.meta.url));
 const version = JSON.parse(fs.readFileSync(path.join(ici, '..', 'logiciel', 'package.json'), 'utf8')).version;
@@ -178,50 +180,24 @@ const textes = {
 
 const echapper = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-function page(l) {
+/** Une page du site : l'accueil, ou la page d'explication `cle`. */
+function page(l, cle) {
   const x = textes[l];
-  const r = l === 'fr' ? '' : '../'; // chemin vers la racine du site
+  const g = cle && GUIDES[l][cle];
+  const adresse = (k) => `${textes[k].dossier}${cle ? GUIDES[k][cle].dossier : ''}`;
+  const titrePage = g ? g.titre : x.titrePage;
+  const description = g ? g.description : x.description;
+  const r = '../'.repeat(adresse(l).split('/').length - 1); // chemin vers la racine du site
+  const accueil = `${r}${x.dossier}` || './';
   const alternates = Object.keys(textes)
-    .map((k) => `<link rel="alternate" hreflang="${k}" href="${ADRESSE}${textes[k].dossier}">`)
+    .map((k) => `<link rel="alternate" hreflang="${k}" href="${ADRESSE}${adresse(k)}">`)
     .join('\n  ');
   const langues = Object.keys(textes)
-    .map((k) => `<a href="${r}${textes[k].dossier || './'}" hreflang="${k}" lang="${k}"${k === l ? ' aria-current="page"' : ''}>${k.toUpperCase()}</a>`)
+    .map((k) => `<a href="${`${r}${adresse(k)}` || './'}" hreflang="${k}" lang="${k}"${k === l ? ' aria-current="page"' : ''}>${k.toUpperCase()}</a>`)
     .join('');
   const fenetre = (img, alt, eager) =>
     `<div class="fenetre"><div class="barre"><span></span><span></span><span></span></div><img src="${r}images/${img}-${l}.png" alt="${echapper(alt)}" width="2560" height="1440"${eager ? '' : ' loading="lazy"'}></div>`;
-  return `<!DOCTYPE html>
-<html lang="${l}">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${echapper(x.titrePage)}</title>
-  <meta name="description" content="${echapper(x.description)}">
-  <meta name="msvalidate.01" content="63DFE774547B9930CC4E6C93A33C9CF2">
-  <link rel="canonical" href="${ADRESSE}${x.dossier}">
-  ${alternates}
-  <link rel="alternate" hreflang="x-default" href="${ADRESSE}">
-  <link rel="icon" href="${r}icone.svg" type="image/svg+xml">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="${echapper(x.titrePage)}">
-  <meta property="og:description" content="${echapper(x.description)}">
-  <meta property="og:image" content="${ADRESSE}images/plan-${l}.png">
-  <meta property="og:url" content="${ADRESSE}${x.dossier}">
-  <meta name="theme-color" content="#172f73">
-  <link rel="stylesheet" href="${r}style.css">
-</head>
-<body>
-  <header class="entete">
-    <div class="contenu">
-      <a class="marque" href="${r}${x.dossier || './'}"><img src="${r}icone.svg" alt="" width="32" height="32">UniPos Plan</a>
-      <nav class="menu">
-        <a href="#fonctions">${x.menu[0]}</a>
-        <a href="#telecharger">${x.menu[1]}</a>
-        <a href="${DEPOT}/issues">${x.menu[2]}</a>
-      </nav>
-      <div class="langues">${langues}</div>
-    </div>
-  </header>
-
+  const corpsAccueil = () => `
   <main>
     <div class="haut">
       <div class="contenu">
@@ -260,7 +236,17 @@ function page(l) {
       </div>
     </section>
 
-    <section id="telecharger">
+    <section id="guides">
+      <div class="contenu">
+        <div class="titre-section">
+          <h2>${MOTS[l].guidesTitre}</h2>
+          <p>${MOTS[l].guidesChapeau}</p>
+        </div>
+        ${cartesGuides(l, accueil)}
+      </div>
+    </section>
+
+    <section id="telecharger" class="gris">
       <div class="contenu">
         <div class="titre-section">
           <h2>${x.telTitre}</h2>
@@ -277,7 +263,7 @@ function page(l) {
       </div>
     </section>
 
-    <section class="gris">
+    <section>
       <div class="contenu">
         <div class="retour">
           <div><h2>${x.retourTitre}</h2><p>${x.retourTexte}</p></div>
@@ -286,7 +272,41 @@ function page(l) {
         <p class="avertissement">${x.avertissement}</p>
       </div>
     </section>
-  </main>
+  </main>`;
+  return `<!DOCTYPE html>
+<html lang="${l}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${echapper(titrePage)}</title>
+  <meta name="description" content="${echapper(description)}">
+  <meta name="msvalidate.01" content="63DFE774547B9930CC4E6C93A33C9CF2">
+  <link rel="canonical" href="${ADRESSE}${adresse(l)}">
+  ${alternates}
+  <link rel="alternate" hreflang="x-default" href="${ADRESSE}${adresse('fr')}">
+  <link rel="icon" href="${r}icone.svg" type="image/svg+xml">
+  <meta property="og:type" content="${g ? 'article' : 'website'}">
+  <meta property="og:title" content="${echapper(titrePage)}">
+  <meta property="og:description" content="${echapper(description)}">
+  <meta property="og:image" content="${ADRESSE}images/plan-${l}.png">
+  <meta property="og:url" content="${ADRESSE}${adresse(l)}">
+  <meta name="theme-color" content="#172f73">
+  <link rel="stylesheet" href="${r}style.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="contenu">
+      <a class="marque" href="${accueil}"><img src="${r}icone.svg" alt="" width="32" height="32">UniPos Plan</a>
+      <nav class="menu">
+        <a href="${g ? accueil : ''}#fonctions">${x.menu[0]}</a>
+        <a href="${g ? accueil : ''}#guides">${MOTS[l].guides}</a>
+        <a href="${g ? accueil : ''}#telecharger">${x.menu[1]}</a>
+        <a href="${DEPOT}/issues">${x.menu[2]}</a>
+      </nav>
+      <div class="langues">${langues}</div>
+    </div>
+  </header>
+${g ? corpsGuide(l, cle, r, accueil, x) : corpsAccueil()}
 
   <footer>
     <div class="contenu">
@@ -312,6 +332,11 @@ for (const l of Object.keys(textes)) {
   const dossier = path.join(ici, textes[l].dossier);
   fs.mkdirSync(dossier, { recursive: true });
   fs.writeFileSync(path.join(dossier, 'index.html'), page(l));
+  for (const cle of CLES) {
+    const d = path.join(dossier, GUIDES[l][cle].dossier);
+    fs.mkdirSync(d, { recursive: true });
+    fs.writeFileSync(path.join(d, 'index.html'), page(l, cle));
+  }
 }
 // Pour les moteurs de recherche (Google, Bing) : tout peut être lu, et la liste des pages avec leurs langues.
 fs.writeFileSync(path.join(ici, 'robots.txt'), `User-agent: *
@@ -320,17 +345,21 @@ Allow: /
 Sitemap: ${ADRESSE}sitemap.xml
 `);
 const jour = new Date().toISOString().slice(0, 10);
-const autres = Object.keys(textes).map((k) => `    <xhtml:link rel="alternate" hreflang="${k}" href="${ADRESSE}${textes[k].dossier}"/>`).join('\n');
+const pagesSite = [undefined, ...CLES].flatMap((cle) => {
+  const adresse = (k) => `${ADRESSE}${textes[k].dossier}${cle ? GUIDES[k][cle].dossier : ''}`;
+  const autres = Object.keys(textes).map((k) => `    <xhtml:link rel="alternate" hreflang="${k}" href="${adresse(k)}"/>`).join('\n');
+  return Object.keys(textes).map((l) => `  <url>
+    <loc>${adresse(l)}</loc>
+    <lastmod>${jour}</lastmod>
+${autres}
+  </url>`);
+});
 fs.writeFileSync(
   path.join(ici, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${Object.keys(textes).map((l) => `  <url>
-    <loc>${ADRESSE}${textes[l].dossier}</loc>
-    <lastmod>${jour}</lastmod>
-${autres}
-  </url>`).join('\n')}
+${pagesSite.join('\n')}
 </urlset>
 `,
 );
-console.log(`Site fabriqué (version ${version}) : index.html, nl/index.html, de/index.html, robots.txt, sitemap.xml`);
+console.log(`Site fabriqué (version ${version}) : ${pagesSite.length} pages, robots.txt, sitemap.xml`);
