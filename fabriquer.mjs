@@ -18,10 +18,10 @@ const ADRESSE = 'https://uniposplan-eng.github.io/';
 const DEPOT = 'https://github.com/uniposplan-eng/unipos-plan';
 // Analyses VirusTotal des fichiers de la version (à refaire à chaque version : empreintes sha256).
 // La version va avec les empreintes : une autre version n'affiche aucun lien, jamais l'analyse d'un autre fichier.
-const ANALYSES_DE = '1.0.118';
+const ANALYSES_DE = '1.0.157';
 const ANALYSES = version !== ANALYSES_DE ? {} : {
-  windows: "719c59d638a8f0c89db4e00ef188e5af0a8936d5aac000f0461c83c431dc2db7",
-  android: "33e719ff3a5c8d66140b23dc17658f99470fbdab08aad9c3a95c10c30031b0e6",
+  windows: "ff02ac3573c627f24f00303b3be0309e26b84b4be7caaffffcfe359a24fd6091",
+  android: "7251ef508088a62419c894db9cbed1f9cdc5a3ea54e30c5ea360d49cc120376c",
 };
 // Listes de vidéos YouTube, une par langue (les mêmes que logiciel/src/config/videos.ts).
 const VIDEOS = Object.fromEntries(
