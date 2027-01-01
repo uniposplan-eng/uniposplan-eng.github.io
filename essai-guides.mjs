@@ -29,7 +29,7 @@ if (!EN_LIGNE) {
 const plan = await (await fetch(`${BASE}/sitemap.xml`)).text();
 const pages = [...plan.matchAll(/<loc>https:\/\/uniposplan-eng\.github\.io(.*?)<\/loc>/g)].map((m) => m[1]);
 const pb = [];
-if (pages.length !== 15) pb.push(`${pages.length} pages dans le plan du site au lieu de 15`);
+if (pages.length !== 18) pb.push(`${pages.length} pages dans le plan du site au lieu de 18`);
 const nav = await pw[moteur].launch(moteur === 'firefox' ? { executablePath: 'C:/navigateurs-essai/firefox/firefox.exe' } : {});
 const infos = {};
 await Promise.all(

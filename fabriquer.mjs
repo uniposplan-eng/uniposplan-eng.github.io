@@ -6,10 +6,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { CONFID, corpsConfidentialite } from './confidentialite.mjs';
 import { cartesGuides, CLES, corpsGuide, GUIDES, MOTS } from './guides.mjs';
 
 const ici = path.dirname(fileURLToPath(import.meta.url));
-const version = JSON.parse(fs.readFileSync(path.join(ici, '..', 'logiciel', 'package.json'), 'utf8')).version;
+// VERSION_SITE=1.0.119 : refaire les pages sans changer les téléchargements (version du programme pas encore publiée).
+const version = process.env.VERSION_SITE ?? JSON.parse(fs.readFileSync(path.join(ici, '..', 'logiciel', 'package.json'), 'utf8')).version;
 // Fichiers Linux : version à part, ils se fabriquent sous Linux et peuvent sortir après les autres.
 const LINUX_DE = '1.0.119';
 const ADRESSE = 'https://uniposplan-eng.github.io/';
@@ -183,11 +185,14 @@ const textes = {
 
 const echapper = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/** Une page du site : l'accueil, ou la page d'explication `cle`. */
+const CONFIDENTIALITE = 'confidentialite';
+const fiche = (l, cle) => (cle === CONFIDENTIALITE ? CONFID[l] : GUIDES[l][cle]);
+
+/** Une page du site : l'accueil, la page d'explication `cle`, ou la politique de confidentialité. */
 function page(l, cle) {
   const x = textes[l];
-  const g = cle && GUIDES[l][cle];
-  const adresse = (k) => `${textes[k].dossier}${cle ? GUIDES[k][cle].dossier : ''}`;
+  const g = cle && fiche(l, cle);
+  const adresse = (k) => `${textes[k].dossier}${cle ? fiche(k, cle).dossier : ''}`;
   const titrePage = g ? g.titre : x.titrePage;
   const description = g ? g.description : x.description;
   const r = '../'.repeat(adresse(l).split('/').length - 1); // chemin vers la racine du site
@@ -309,12 +314,12 @@ function page(l, cle) {
       <div class="langues">${langues}</div>
     </div>
   </header>
-${g ? corpsGuide(l, cle, r, accueil, x) : corpsAccueil()}
+${cle === CONFIDENTIALITE ? corpsConfidentialite(l, accueil, MOTS[l].accueil) : g ? corpsGuide(l, cle, r, accueil, x) : corpsAccueil()}
 
   <footer>
     <div class="contenu">
       <span>UniPos Plan ${version} · ${x.pied[0]}</span>
-      <span><a href="${DEPOT}">${x.pied[1]}</a> · <a href="${DEPOT}/blob/main/CONDITIONS.md">${x.pied[2]}</a></span>
+      <span><a href="${DEPOT}">${x.pied[1]}</a> · <a href="${DEPOT}/blob/main/CONDITIONS.md">${x.pied[2]}</a> · <a href="${accueil}${CONFID[l].dossier}">${CONFID[l].nom}</a></span>
     </div>
   </footer>
   <script>
@@ -335,8 +340,8 @@ for (const l of Object.keys(textes)) {
   const dossier = path.join(ici, textes[l].dossier);
   fs.mkdirSync(dossier, { recursive: true });
   fs.writeFileSync(path.join(dossier, 'index.html'), page(l));
-  for (const cle of CLES) {
-    const d = path.join(dossier, GUIDES[l][cle].dossier);
+  for (const cle of [...CLES, CONFIDENTIALITE]) {
+    const d = path.join(dossier, fiche(l, cle).dossier);
     fs.mkdirSync(d, { recursive: true });
     fs.writeFileSync(path.join(d, 'index.html'), page(l, cle));
   }
@@ -348,8 +353,8 @@ Allow: /
 Sitemap: ${ADRESSE}sitemap.xml
 `);
 const jour = new Date().toISOString().slice(0, 10);
-const pagesSite = [undefined, ...CLES].flatMap((cle) => {
-  const adresse = (k) => `${ADRESSE}${textes[k].dossier}${cle ? GUIDES[k][cle].dossier : ''}`;
+const pagesSite = [undefined, ...CLES, CONFIDENTIALITE].flatMap((cle) => {
+  const adresse = (k) => `${ADRESSE}${textes[k].dossier}${cle ? fiche(k, cle).dossier : ''}`;
   const autres = Object.keys(textes).map((k) => `    <xhtml:link rel="alternate" hreflang="${k}" href="${adresse(k)}"/>`).join('\n');
   return Object.keys(textes).map((l) => `  <url>
     <loc>${adresse(l)}</loc>
