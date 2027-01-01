@@ -140,9 +140,17 @@ async function publier() {
   }
   console.log("GitHub Pages actif. Attente du site (jusqu’à 10 min)…");
   const empreinte = sh("git rev-parse --short HEAD");
+  // En ligne = exactement la page envoyée (l'ancienne reste servie une minute ou plus après l'envoi).
+  const attendu = {};
+  for (const f of ["index.html", "sitemap.xml"])
+    attendu[f] = sh(`git show HEAD:${f}`).replace(/\r/g, "").trim();
+  const pareil = async (f) => {
+    const adresse = ADRESSE.replace(/\/?$/, "/") + (f === "index.html" ? "" : f);
+    const r = await fetch(`${adresse}?v=${Date.now()}`, { cache: "no-store" }).catch(() => null);
+    return !!r?.ok && (await r.text()).replace(/\r/g, "").trim() === attendu[f];
+  };
   for (let i = 0; i < 60; i++) {
-    const r = await fetch(ADRESSE, { cache: "no-store" }).catch(() => null);
-    if (r?.ok && (await r.text()).includes("UniPos Plan")) {
+    if ((await pareil("index.html")) && (await pareil("sitemap.xml"))) {
       console.log(`Site en ligne : ${ADRESSE} (version ${empreinte}).`);
       break;
     }
