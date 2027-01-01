@@ -13,7 +13,7 @@ const ici = path.dirname(fileURLToPath(import.meta.url));
 // VERSION_SITE=1.0.119 : refaire les pages sans changer les téléchargements (version du programme pas encore publiée).
 const version = process.env.VERSION_SITE ?? JSON.parse(fs.readFileSync(path.join(ici, '..', 'logiciel', 'package.json'), 'utf8')).version;
 // Fichiers Linux : version à part, ils se fabriquent sous Linux et peuvent sortir après les autres.
-const LINUX_DE = '1.0.119';
+const LINUX_DE = '1.0.157';
 const ADRESSE = 'https://uniposplan-eng.github.io/';
 const DEPOT = 'https://github.com/uniposplan-eng/unipos-plan';
 // Analyses VirusTotal des fichiers de la version (à refaire à chaque version : empreintes sha256).
